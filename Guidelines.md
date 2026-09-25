@@ -40,4 +40,4 @@ No prefixes such as `feat:` or `fix:`.
 ## License
 
 By contributing, you agree that your work is released under the
-[GNU General Public License v3](https://github.com/ligneo/akyuu/blob/gui-classic/LICENSE) or later.
+[GNU General Public License v3](https://github.com/ligneo/akyuu/blob/gui-1/LICENSE) or later.

@@ -16,5 +16,5 @@ AniList, Kitsu or MyAnimeList up to date. It started as a fork of
 
 | Branch | What it is |
 |---|---|
-| `gui-classic` | The default branch. The classic layout: dense lists, menus and shortcuts. |
-| `gui-modern` | The layout of Taiga's Qt rewrite. It is behind `gui-classic` in some features. |
+| `gui-1` | The default branch. The layout of Taiga v1: dense lists, menus and shortcuts. |
+| `gui-2` | The layout of Taiga's Qt rewrite. It is behind `gui-1` in some features. |

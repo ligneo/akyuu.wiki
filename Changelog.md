@@ -1,12 +1,15 @@
-## 0.1.0-alpha (unreleased)
+## 0.1.0-beta.2
 
-The first version under the name Akyuu. It carries over all the work done on the Linux port of
-Taiga's Qt rewrite:
+First public Akyuu beta for Linux, based on Taiga's Qt rewrite.
 
-- Media detection on Linux through MPRIS and the focused window
-- Torrent feeds and filters
-- Sharing over Discord, IRC and HTTP
-- The layout of Taiga v1 (`gui-1` branch), with list shortcuts, column menus and the tray menu
-- Data from Taiga is copied over on the first run, see [Moving from Taiga](Moving-from-Taiga)
+- Native Linux media detection through MPRIS and the focused window
+- Anime lists and progress synchronization with AniList, Kitsu and MyAnimeList
+- Torrent feeds and filters, Discord, IRC and HTTP sharing
+- The layout of Taiga v1, with list shortcuts and tray operation
+- Torrent notifications follow the filtered selection
+- A privacy notice before MyAnimeList authorization and owner-only account files
 
-Versions before this belong to [Taiga](https://github.com/erengy/taiga/wiki/Changelog).
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.1.0-beta.2/CHANGELOG.md)
+for fixes and known limitations. Installation is in [How to compile](How-to-Compile).
+
+Versions before Akyuu belong to [Taiga](https://github.com/erengy/taiga/wiki/Changelog).

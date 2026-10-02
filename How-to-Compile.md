@@ -3,7 +3,10 @@
 Download a published Linux build from [Releases](https://github.com/ligneo/akyuu/releases).
 On Arch Linux, run `sudo pacman -U ./package.pkg.tar.zst`, using the downloaded filename.
 This does not require AUR.
-For other distributions, extract the full-source `.tar.xz` asset and follow the build steps below.
+On other Linux distributions, download the x86_64 `.AppImage`, make it executable, and open it.
+It includes Qt and requires glibc 2.38 or newer; beta.3 was checked in Ubuntu 24.04 and Fedora 44.
+If FUSE mounting is unavailable, run it with `--appimage-extract-and-run`.
+The full-source `.tar.xz` asset is also available for building yourself.
 GitHub's automatic source archives do not include the submodules.
 
 Windows builds have not been tested. macOS is not supported yet.
@@ -11,7 +14,7 @@ Windows builds have not been tested. macOS is not supported yet.
 ## Requirements
 
 - CMake 3.21 or newer, and Ninja (or another generator)
-- A C++23 compiler (developed with GCC 16)
+- A C++23 compiler with `std::ranges::starts_with` (tested with GCC 16; GCC 14 and 15 lack it)
 - Qt 6 with the Concurrent, DBus, Gui, LinguistTools, Network, Sql, Svg and Widgets modules
 - Qt Multimedia (optional)
 - libsystemd on Linux (omit MPRIS with `-DANISTHESIA_MPRIS=OFF`)
@@ -64,5 +67,9 @@ git submodule update --init --recursive
 cmake --build build
 cmake --install build
 ```
+
+“Check for Updates” offers a download for the system, processor and installed package format.
+The download is saved after size and SHA-256 verification. Install Arch updates with pacman;
+for AppImages, quit Akyuu and use the new file. Your user data stays in the normal data directory.
 
 Quit Akyuu before installing, so that the next start runs the new version.

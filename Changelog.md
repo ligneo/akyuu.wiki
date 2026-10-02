@@ -1,3 +1,12 @@
+## 0.1.0-beta.3
+
+- Firefox, Chromium and Zen title recognition; unnumbered ordinary videos are ignored
+- Shared update selection and verified package downloads
+- An x86_64 AppImage for other Linux distributions, checked in Ubuntu 24.04 and Fedora 44
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.1.0-beta.3/CHANGELOG.md)
+for details and limits. Installation is in [How to compile](How-to-Compile).
+
 ## 0.1.0-beta.2
 
 First public Akyuu beta for Linux, based on Taiga's Qt rewrite.

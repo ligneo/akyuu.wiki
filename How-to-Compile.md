@@ -2,6 +2,7 @@
 
 Download a published Linux build from [Releases](https://github.com/ligneo/akyuu/releases).
 On Arch Linux, run `sudo pacman -U ./package.pkg.tar.zst`, using the downloaded filename.
+This does not require AUR.
 For other distributions, extract the full-source `.tar.xz` asset and follow the build steps below.
 GitHub's automatic source archives do not include the submodules.
 

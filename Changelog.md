@@ -1,3 +1,8 @@
+## Development
+
+- Add an x86_64 Linux Nix flake with locked dependencies, profile and NixOS installation,
+  and Nix-managed update guidance. Release downloads remain unchanged.
+
 ## 0.1.0-beta.5
 
 - Debian/Ubuntu and Fedora/openSUSE packages alongside AppImage and Arch builds

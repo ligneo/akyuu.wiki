@@ -9,13 +9,14 @@ Use the downloaded filename in the command below. No AUR or distribution account
 | Debian 13 / Ubuntu 24.04 | `.deb` | `sudo apt install ./package.deb` |
 | Fedora 44 | `.rpm` | `sudo dnf install ./package.rpm` |
 | openSUSE Leap 16.0 | `.rpm` | `sudo zypper install ./package.rpm` |
+| Nix / NixOS x86_64 | [Git flake](#nix) | See below |
 | Other Linux distributions | `.AppImage` | Make it executable and open it |
 | Windows 10/11 x64 | `-setup.exe` | Open the installer |
 
 AppImage, DEB and RPM builds bundle Qt and the compiler runtime; they need glibc 2.38 or newer,
 system graphics drivers and font files. The Arch package uses distribution libraries.
 If AppImage FUSE mounting is unavailable, run it with `--appimage-extract-and-run`.
-Native Linux packages use `/opt/akyuu`; package removal preserves your user data.
+Arch, DEB and RPM packages use `/opt/akyuu`; package removal preserves your user data.
 Windows setup includes Qt and the Microsoft runtime, stores user data in AppData, and is unsigned.
 The bundled [Qt 6.11](https://doc.qt.io/qt-6.11/windows.html) supports Windows 10 (1809 or newer) and Windows 11.
 macOS is deferred.
@@ -24,6 +25,34 @@ The full-source `.tar.xz` asset is available for building yourself. GitHub's aut
 archives do not include the submodules. Corresponding third-party sources and licenses also
 accompany the release. Package tests cover runtime loading and installation; real graphics,
 audio and player integrations still need desktop testing.
+
+## Nix
+
+Use Nix 2.27 or newer with `nix-command` and `flakes` enabled. The flake currently
+supports x86_64 Linux and builds from source with pinned dependencies and submodules.
+No additional account is needed; this is our Git flake, rather than a Nixpkgs entry.
+
+Try it without installing, or add it to your profile:
+
+```sh
+nix run 'git+https://github.com/ligneo/akyuu?ref=development#akyuu'
+nix profile install 'git+https://github.com/ligneo/akyuu?ref=development#akyuu'
+```
+
+For a NixOS flake, add the input and include the package in your configuration
+(with `inputs` passed to the module):
+
+```nix
+inputs.akyuu.url = "git+https://github.com/ligneo/akyuu?ref=development";
+# In the NixOS module:
+environment.systemPackages = [ inputs.akyuu.packages.${pkgs.stdenv.hostPlatform.system}.akyuu ];
+```
+
+Upgrade a profile installation with `nix profile upgrade akyuu`. For a declarative
+installation, update the `akyuu` input in your configuration's lock file and rebuild.
+“Check for Updates” points Nix installations to this guide. Quit and reopen Akyuu after
+upgrading. Automatic startup requires Akyuu to be installed in your desktop's PATH;
+a one-off `nix run` does not provide a persistent launcher.
 
 ## Requirements
 

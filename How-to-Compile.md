@@ -1,15 +1,29 @@
 ## Installing a release
 
-Download a published Linux build from [Releases](https://github.com/ligneo/akyuu/releases).
-On Arch Linux, run `sudo pacman -U ./package.pkg.tar.zst`, using the downloaded filename.
-This does not require AUR.
-On other Linux distributions, download the x86_64 `.AppImage`, make it executable, and open it.
-It includes Qt and requires glibc 2.38 or newer; beta.3 was checked in Ubuntu 24.04 and Fedora 44.
-If FUSE mounting is unavailable, run it with `--appimage-extract-and-run`.
-The full-source `.tar.xz` asset is also available for building yourself.
-GitHub's automatic source archives do not include the submodules.
+Download a build for your system from [Releases](https://github.com/ligneo/akyuu/releases).
+Use the downloaded filename in the command below. No AUR or distribution account is needed.
 
-Windows builds have not been tested. macOS is not supported yet.
+| System | Download | Install |
+| --- | --- | --- |
+| Arch Linux | `.pkg.tar.zst` | `sudo pacman -U ./package.pkg.tar.zst` |
+| Debian 13 / Ubuntu 24.04 | `.deb` | `sudo apt install ./package.deb` |
+| Fedora 44 | `.rpm` | `sudo dnf install ./package.rpm` |
+| openSUSE Leap 16.0 | `.rpm` | `sudo zypper install ./package.rpm` |
+| Other Linux distributions | `.AppImage` | Make it executable and open it |
+| Windows 10/11 x64 | `-setup.exe` | Open the installer |
+
+AppImage, DEB and RPM builds bundle Qt and the compiler runtime; they need glibc 2.38 or newer,
+system graphics drivers and font files. The Arch package uses distribution libraries.
+If AppImage FUSE mounting is unavailable, run it with `--appimage-extract-and-run`.
+Native Linux packages use `/opt/akyuu`; package removal preserves your user data.
+Windows setup includes Qt and the Microsoft runtime, stores user data in AppData, and is unsigned.
+The bundled [Qt 6.11](https://doc.qt.io/qt-6.11/windows.html) supports Windows 10 (1809 or newer) and Windows 11.
+macOS is deferred.
+
+The full-source `.tar.xz` asset is available for building yourself. GitHub's automatic source
+archives do not include the submodules. Corresponding third-party sources and licenses also
+accompany the release. Package tests cover runtime loading and installation; real graphics,
+audio and player integrations still need desktop testing.
 
 ## Requirements
 
@@ -69,7 +83,8 @@ cmake --install build
 ```
 
 “Check for Updates” offers a download for the system, processor and installed package format.
-The download is saved after size and SHA-256 verification. Install Arch updates with pacman;
-for AppImages, quit Akyuu and use the new file. Your user data stays in the normal data directory.
+The download is saved after size and SHA-256 verification. Install native Linux updates with
+the package manager; for AppImages, use the new file, and on Windows open the downloaded
+installer. Your user data stays in the normal data directory.
 
 Quit Akyuu before installing, so that the next start runs the new version.

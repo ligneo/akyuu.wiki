@@ -1,3 +1,13 @@
+## 0.1.0-beta.5
+
+- Debian/Ubuntu and Fedora/openSUSE packages alongside AppImage and Arch builds
+- A Windows x64 installer with Qt and the Microsoft runtime; user data survives removal
+- Automated package builds, installation checks and verified release downloads
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.1.0-beta.5/CHANGELOG.md)
+for supported systems and testing limits. Installation is in [How to compile](How-to-Compile).
+macOS remains deferred.
+
 ## 0.1.0-beta.3
 
 - Firefox, Chromium and Zen title recognition; unnumbered ordinary videos are ignored

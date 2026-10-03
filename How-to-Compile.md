@@ -16,7 +16,7 @@ Use the downloaded filename in the command below. No AUR or distribution account
 AppImage, DEB and RPM builds bundle Qt and the compiler runtime; they need glibc 2.38 or newer,
 system graphics drivers and font files. The Arch package uses distribution libraries.
 If AppImage FUSE mounting is unavailable, run it with `--appimage-extract-and-run`.
-Arch, DEB and RPM packages use `/opt/akyuu`; package removal preserves your user data.
+DEB and RPM packages use `/opt/akyuu`; the Arch package uses `/usr`. Removal preserves your user data.
 Windows setup includes Qt and the Microsoft runtime, stores user data in AppData, and is unsigned.
 The bundled [Qt 6.11](https://doc.qt.io/qt-6.11/windows.html) supports Windows 10 (1809 or newer) and Windows 11.
 macOS is deferred.

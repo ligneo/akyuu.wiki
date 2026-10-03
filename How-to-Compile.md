@@ -117,3 +117,19 @@ the package manager; for AppImages, use the new file, and on Windows open the do
 installer. Your user data stays in the normal data directory.
 
 Quit Akyuu before installing, so that the next start runs the new version.
+
+## Release tools
+
+Package production and source verification use the C++23/Qt Core tool in
+`tools/release`. It can be built separately from the application:
+
+```sh
+cmake -S tools/release -B build/release-tools -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release-tools
+ctest --test-dir build/release-tools --output-on-failure
+./build/release-tools/bin/akyuu-release --help
+```
+
+Qt 6.4 or newer is required for this tool. The optional `nu tools/release.nu COMMAND`
+entry builds and runs it; Nu only coordinates commands. The package workflow runs
+on version tags or manual dispatch, and creates a checked release draft.

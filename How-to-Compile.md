@@ -28,16 +28,31 @@ audio and player integrations still need desktop testing.
 
 ## Nix
 
-Use Nix 2.27 or newer with `nix-command` and `flakes` enabled. The flake currently
-supports x86_64 Linux and builds from source with pinned dependencies and submodules.
-No additional account is needed; this is our Git flake, rather than a Nixpkgs entry.
+Use Nix 2.27 or newer. The flake currently supports x86_64 Linux and builds from source
+with pinned dependencies and submodules. No additional account is needed; this is our
+Git flake, rather than a Nixpkgs entry.
 
-Try it without installing, or add it to your profile:
+Akyuu uses the `nix-command` and `flakes` features, which are off by default, including
+on a fresh NixOS. Without them, Nix stops with
+`experimental Nix feature 'nix-command' is disabled`. The commands below turn them on
+for that one command, so they work without any configuration:
 
 ```sh
-nix run 'git+https://github.com/ligneo/akyuu?ref=development#akyuu'
-nix profile install 'git+https://github.com/ligneo/akyuu?ref=development#akyuu'
+# Try it without installing
+nix --extra-experimental-features 'nix-command flakes' run 'git+https://github.com/ligneo/akyuu?ref=development#akyuu'
+# Add it to your profile (on Nix 2.27–2.29, use "profile install" instead of "profile add")
+nix --extra-experimental-features 'nix-command flakes' profile add 'git+https://github.com/ligneo/akyuu?ref=development#akyuu'
 ```
+
+To turn them on permanently, add this to `/etc/nixos/configuration.nix` on NixOS and run
+`sudo nixos-rebuild switch`:
+
+```nix
+nix.settings.experimental-features = [ "nix-command" "flakes" ];
+```
+
+On other distributions, add `experimental-features = nix-command flakes` to
+`~/.config/nix/nix.conf` instead. After that, the flag can be left out.
 
 For a NixOS flake, add the input and include the package in your configuration
 (with `inputs` passed to the module):
@@ -48,7 +63,8 @@ inputs.akyuu.url = "git+https://github.com/ligneo/akyuu?ref=development";
 environment.systemPackages = [ inputs.akyuu.packages.${pkgs.stdenv.hostPlatform.system}.akyuu ];
 ```
 
-Upgrade a profile installation with `nix profile upgrade akyuu`. For a declarative
+Upgrade a profile installation with `nix profile upgrade akyuu` (add the same
+`--extra-experimental-features` flag if the features are not on permanently). For a declarative
 installation, update the `akyuu` input in your configuration's lock file and rebuild.
 “Check for Updates” points Nix installations to this guide. Quit and reopen Akyuu after
 upgrading. Automatic startup requires Akyuu to be installed in your desktop's PATH;

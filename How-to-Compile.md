@@ -26,6 +26,38 @@ archives do not include the submodules. Corresponding third-party sources and li
 accompany the release. Package tests cover runtime loading and installation; real graphics,
 audio and player integrations still need desktop testing.
 
+## Distribution repositories
+
+Fedora, openSUSE Tumbleweed, Ubuntu 26.04 and Debian testing can install Akyuu from a package
+repository built on the [Open Build Service](https://build.opensuse.org/package/show/home:cenky/akyuu).
+These packages use the distribution's own Qt, and updates arrive with system updates.
+
+Fedora 43 and 44:
+
+```sh
+sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:/cenky/Fedora_$(rpm -E %fedora)/home:cenky.repo
+sudo dnf install akyuu
+```
+
+openSUSE Tumbleweed:
+
+```sh
+sudo zypper addrepo https://download.opensuse.org/repositories/home:/cenky/openSUSE_Tumbleweed/home:cenky.repo
+sudo zypper install akyuu
+```
+
+Ubuntu 26.04 (for Debian testing, replace `xUbuntu_26.04` with `Debian_Testing`):
+
+```sh
+curl -fsSL https://download.opensuse.org/repositories/home:/cenky/xUbuntu_26.04/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/home-cenky.gpg
+echo "deb [signed-by=/etc/apt/keyrings/home-cenky.gpg] https://download.opensuse.org/repositories/home:/cenky/xUbuntu_26.04/ /" | sudo tee /etc/apt/sources.list.d/home-cenky.list
+sudo apt update
+sudo apt install akyuu
+```
+
+Older releases such as Debian 13 and Ubuntu 24.04 ship a Qt older than 6.10; use the release
+downloads above instead.
+
 ## Nix
 
 Use Nix 2.27 or newer. The flake currently supports x86_64 Linux and builds from source
@@ -129,7 +161,8 @@ cmake --install build
 
 “Check for Updates” offers a download for the system, processor and installed package format.
 The download is saved after size and SHA-256 verification. Install native Linux updates with
-the package manager; for AppImages, use the new file, and on Windows open the downloaded
+the package manager (packages from the distribution repositories are updated by it
+automatically and do not offer downloads); for AppImages, use the new file, and on Windows open the downloaded
 installer. Your user data stays in the normal data directory.
 
 Quit Akyuu before installing, so that the next start runs the new version.

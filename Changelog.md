@@ -1,7 +1,27 @@
-## Development
+## 0.1.1
 
-- Add an x86_64 Linux Nix flake with locked dependencies, profile and NixOS installation,
-  and Nix-managed update guidance. Release downloads remain unchanged.
+- Builds with GCC 15 and Qt 6.10, so Fedora, openSUSE, Ubuntu and Debian can build Akyuu
+  from source
+- Packages from a distribution's repository leave updates to its package manager
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.1.1/CHANGELOG.md).
+Installation is in [How to compile](How-to-Compile).
+
+## 0.1.0
+
+The first stable release, with the same changes as 0.1.0-beta.6. Beta users get it as an
+update, and stable users are not offered betas.
+
+## 0.1.0-beta.6
+
+- The statistics page fits short windows, and every page zooms with Ctrl+Shift and +, - or 0
+- A light variant of the Akyuu style
+- Searching the service from Now Playing, History and Statistics
+- Separate media sessions of the same player, and parallel player queries
+- An x86_64 Linux Nix flake with locked dependencies, profile and NixOS installation
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.1.0-beta.6/CHANGELOG.md)
+for details.
 
 ## 0.1.0-beta.5
 

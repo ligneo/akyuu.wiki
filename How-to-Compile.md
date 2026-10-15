@@ -73,8 +73,8 @@ a one-off `nix run` does not provide a persistent launcher.
 ## Requirements
 
 - CMake 3.21 or newer, and Ninja (or another generator)
-- A C++23 compiler with `std::ranges::starts_with` (tested with GCC 16; GCC 14 and 15 lack it)
-- Qt 6 with the Concurrent, DBus, Gui, LinguistTools, Network, Sql, Svg and Widgets modules
+- A C++23 compiler and library: GCC 15 or newer, or MSVC 2022 (GCC 14 lacks `append_range`)
+- Qt 6.10 or newer with the Concurrent, DBus, Gui, LinguistTools, Network, Sql, Svg and Widgets modules
 - Qt Multimedia (optional)
 - libsystemd on Linux (omit MPRIS with `-DANISTHESIA_MPRIS=OFF`)
 
@@ -85,8 +85,8 @@ sudo pacman -S --needed base-devel cmake ninja git qt6-base qt6-svg qt6-tools sy
 sudo pacman -S --needed qt6-multimedia   # optional
 ```
 
-The other libraries (our [Anisthesia fork](https://github.com/ligneo/anisthesia), upstream
-[Anitomy](https://github.com/erengy/anitomy), utf8proc and a few small ones) are pinned Git
+The other libraries (our forks of [Anisthesia](https://github.com/ligneo/anisthesia) and
+[Anitomy](https://github.com/ligneo/anitomy), utf8proc and a few small ones) are pinned Git
 submodules and are built together with Akyuu.
 
 ## Building

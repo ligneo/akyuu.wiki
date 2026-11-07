@@ -58,6 +58,11 @@ sudo apt install akyuu
 Older releases such as Debian 13 and Ubuntu 24.04 ship a Qt older than 6.10; use the release
 downloads above instead.
 
+On Arch Linux, the [AUR package](https://aur.archlinux.org/packages/akyuu) builds the latest
+release with `makepkg` or an AUR helper. Both it and the Arch package in the releases depend on
+`systemd-libs`, which Artix and other distributions without systemd do not have; there, use the
+AppImage or build from source below.
+
 ## Nix
 
 Use Nix 2.27 or newer. The flake currently supports x86_64 Linux and builds from source
@@ -108,7 +113,8 @@ a one-off `nix run` does not provide a persistent launcher.
 - A C++23 compiler and library: GCC 15 or newer, or MSVC 2022 (GCC 14 lacks `append_range`)
 - Qt 6.10 or newer with the Concurrent, DBus, Gui, LinguistTools, Network, Sql, Svg and Widgets modules
 - Qt Multimedia (optional)
-- libsystemd on Linux (omit MPRIS with `-DANISTHESIA_MPRIS=OFF`)
+- sd-bus on Linux, from libsystemd, libelogind or basu (the first one found is used; pin one with
+  `-DANISTHESIA_SD_BUS_PROVIDER=libelogind`, or omit MPRIS with `-DANISTHESIA_MPRIS=OFF`)
 
 On Arch Linux:
 
@@ -116,6 +122,9 @@ On Arch Linux:
 sudo pacman -S --needed base-devel cmake ninja git qt6-base qt6-svg qt6-tools systemd-libs
 sudo pacman -S --needed qt6-multimedia   # optional
 ```
+
+On Artix and other distributions without systemd, replace `systemd-libs` with `libelogind`
+(already pulled in by `dbus`) or `basu`.
 
 The other libraries (our forks of [Anisthesia](https://github.com/ligneo/anisthesia) and
 [Anitomy](https://github.com/ligneo/anitomy), utf8proc and a few small ones) are pinned Git
@@ -136,6 +145,11 @@ This installs:
 - `~/.local/bin/akyuu`
 - `~/.local/share/applications/io.github.ligneo.Akyuu.desktop`
 - `~/.local/share/icons/hicolor/256x256/apps/io.github.ligneo.Akyuu.png`
+
+`~/.local/bin` must be in your `PATH` for the `akyuu` command and the application menu entry
+to work. Some distributions do not add it by default; if `akyuu` is not found, add
+`export PATH="$HOME/.local/bin:$PATH"` to your shell's login profile, then log out and back in.
+For bash this is `~/.bash_profile` when it exists, since bash then does not read `~/.profile`.
 
 If you cloned without `--recurse-submodules`, run `git submodule update --init --recursive` first.
 

@@ -1,3 +1,21 @@
+## 0.2.1
+
+- Builds on systems without systemd, such as Artix, with sd-bus from elogind or basu (#9)
+- Detects media played from USB sticks and other removable drives on Linux
+- Detection on Linux takes about a third less time
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.2.1/CHANGELOG.md).
+Installation is in [How to compile](How-to-Compile).
+
+## 0.2.0
+
+- The Now Playing panel hides a few seconds after the media is closed (#6)
+- The search page searches the service as you type, and the sidebar can be dragged wider
+- AniList rate limits are waited out instead of failing, and failed posters are tried again
+- An episode left paused in the player is no longer counted as watched
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.2.0/CHANGELOG.md).
+
 ## 0.1.1
 
 - Builds with GCC 15 and Qt 6.10, so Fedora, openSUSE, Ubuntu and Debian can build Akyuu

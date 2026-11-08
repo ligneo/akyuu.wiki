@@ -147,9 +147,21 @@ This installs:
 - `~/.local/share/icons/hicolor/256x256/apps/io.github.ligneo.Akyuu.png`
 
 `~/.local/bin` must be in your `PATH` for the `akyuu` command and the application menu entry
-to work. Some distributions do not add it by default; if `akyuu` is not found, add
-`export PATH="$HOME/.local/bin:$PATH"` to your shell's login profile, then log out and back in.
-For bash this is `~/.bash_profile` when it exists, since bash then does not read `~/.profile`.
+to work. Arch, Artix and some other distributions do not add it by default. If `akyuu` is not
+found, or the menu entry does not start, use one of these:
+
+- **Add it to your `PATH`:** add `export PATH="$HOME/.local/bin:$PATH"` to your shell's login
+  profile, then log out and back in. For bash this is `~/.bash_profile` when it exists, since
+  bash then does not read `~/.profile`.
+- **Install system-wide instead:** `/usr/local` is already in the default `PATH`, so nothing else
+  needs changing. The first command removes the `~/.local` installation:
+
+  ```sh
+  xargs -d '\n' rm < build/install_manifest.txt
+  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr/local
+  cmake --build build
+  sudo cmake --install build
+  ```
 
 If you cloned without `--recurse-submodules`, run `git submodule update --init --recursive` first.
 
@@ -172,6 +184,10 @@ git submodule update --init --recursive
 cmake --build build
 cmake --install build
 ```
+
+Use `sudo cmake --install build` if you installed system-wide. A build directory keeps its
+options: if you configured it with `-DANISTHESIA_MPRIS=OFF` earlier, run
+`cmake -S . -B build -DANISTHESIA_MPRIS=ON` before building to turn browser detection back on.
 
 “Check for Updates” offers a download for the system, processor and installed package format.
 The download is saved after size and SHA-256 verification. Install native Linux updates with

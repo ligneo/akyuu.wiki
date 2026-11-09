@@ -112,19 +112,14 @@ a one-off `nix run` does not provide a persistent launcher.
 - CMake 3.21 or newer, and Ninja (or another generator)
 - A C++23 compiler and library: GCC 15 or newer, or MSVC 2022 (GCC 14 lacks `append_range`)
 - Qt 6.10 or newer with the Concurrent, DBus, Gui, LinguistTools, Network, Sql, Svg and Widgets modules
-- Qt Multimedia (optional)
-- sd-bus on Linux, from libsystemd, libelogind or basu (the first one found is used; pin one with
-  `-DANISTHESIA_SD_BUS_PROVIDER=libelogind`, or omit MPRIS with `-DANISTHESIA_MPRIS=OFF`)
 
 On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel cmake ninja git qt6-base qt6-svg qt6-tools systemd-libs
-sudo pacman -S --needed qt6-multimedia   # optional
+sudo pacman -S --needed base-devel cmake ninja git qt6-base qt6-svg qt6-tools
 ```
 
-On Artix and other distributions without systemd, replace `systemd-libs` with `libelogind`
-(already pulled in by `dbus`) or `basu`.
+The owl's tune on Linux is played with `pw-play`, `paplay` or `aplay`, whichever is installed.
 
 The other libraries (our forks of [Anisthesia](https://github.com/ligneo/anisthesia) and
 [Anitomy](https://github.com/ligneo/anitomy), utf8proc and a few small ones) are pinned Git

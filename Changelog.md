@@ -1,3 +1,12 @@
+## 0.3.0
+
+- Seasons hides adult titles again, with a switch under View to show them (#12)
+- The availability bar shows which episodes are missing (#11)
+- Media control on Linux no longer needs libsystemd, and Qt Multimedia is no longer needed
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.3.0/CHANGELOG.md).
+Installation is in [How to compile](How-to-Compile).
+
 ## 0.2.1
 
 - Builds on systems without systemd, such as Artix, with sd-bus from elogind or basu (#9)

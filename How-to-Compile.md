@@ -59,9 +59,10 @@ Older releases such as Debian 13 and Ubuntu 24.04 ship a Qt older than 6.10; use
 downloads above instead.
 
 On Arch Linux, the [AUR package](https://aur.archlinux.org/packages/akyuu) builds the latest
-release with `makepkg` or an AUR helper. Both it and the Arch package in the releases depend on
-`systemd-libs`, which Artix and other distributions without systemd do not have; there, use the
-AppImage or build from source below.
+release with `makepkg` or an AUR helper. From 0.3.0, the Arch package in the releases no longer
+depends on `systemd-libs`, so it also installs on Artix and other distributions without systemd.
+The AUR package may still list `systemd-libs` until its recipe is updated; until then, use the
+release package, the AppImage or build from source below.
 
 ## Nix
 

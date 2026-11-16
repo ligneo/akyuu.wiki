@@ -1,3 +1,13 @@
+## 0.4.0
+
+- Settings > Application > Content decides what Seasons and Search show (#13): adult titles can
+  be shown, blurred until clicked, or hidden, and each genre can be required or excluded
+- The Genres button and the View menu change these until Akyuu is closed
+- Switching between the list and the cards no longer crashes Akyuu
+
+See the [release notes](https://github.com/ligneo/akyuu/blob/v0.4.0/CHANGELOG.md).
+Installation is in [How to compile](How-to-Compile).
+
 ## 0.3.0
 
 - Seasons hides adult titles again, with a switch under View to show them (#12)

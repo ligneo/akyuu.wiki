@@ -61,8 +61,7 @@ downloads above instead.
 On Arch Linux, the [AUR package](https://aur.archlinux.org/packages/akyuu) builds the latest
 release with `makepkg` or an AUR helper. From 0.3.0, the Arch package in the releases no longer
 depends on `systemd-libs`, so it also installs on Artix and other distributions without systemd.
-The AUR package may still list `systemd-libs` until its recipe is updated; until then, use the
-release package, the AppImage or build from source below.
+The AUR package follows the same recipe and does not need `systemd-libs` either.
 
 ## Nix
 

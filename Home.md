@@ -14,8 +14,5 @@ AniList, Kitsu or MyAnimeList up to date. It started as a fork of
 
 ## Branches
 
-| Branch | What it is |
-|---|---|
-| `development` | The default branch, where day-to-day work happens. Uses the `gui-1` layout. |
-| `gui-1` | The layout of Taiga v1: dense lists, menus and shortcuts. Updated from `development` when it is stable. |
-| `gui-2` | The layout of Taiga's Qt rewrite. It is behind `gui-1` in some features. |
+`development` is the default branch, where day-to-day work happens. Each release is a tag on it,
+such as `v0.6.1`.
